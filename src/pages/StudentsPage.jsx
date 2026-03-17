@@ -106,14 +106,14 @@ export default function StudentsPage() {
         if (form.birth_date) payload.birth_date = form.birth_date;
         await studentAPI.update(editStudent.id, payload);
       } else {
-        // api.js toFormData() orqali multipart — photo yubormaymiz
+        
         const res = await studentAPI.create({
           fullName: form.fullName,
           email: form.email,
           password: form.password,
           birth_date: form.birth_date || undefined,
         });
-        // Guruhga qo'shish
+        
         const newId =
           res.data?.id || res.data?.student?.id || res.data?.data?.id;
         if (form.groupId && newId) {
@@ -124,9 +124,9 @@ export default function StudentsPage() {
             });
           } catch (groupErr) {
             const gMsg = groupErr.response?.data?.message;
-            // Talaba yaratildi lekin guruhga qo'shilmadi
+            
             setSaveError(
-              `Talaba yaratildi ✓, lekin guruhga qo'shilmadi: ${
+              `Talaba yaratildi ✓, ammo guruhga qo'shilmadi: ${
                 gMsg || "xona to'lgan"
               }`
             );

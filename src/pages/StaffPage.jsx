@@ -117,7 +117,7 @@ export default function StaffPage() {
         if (form.address) payload.address = form.address;
         await staffAPI.update(editStaff.id, payload);
       } else {
-        // api.js toFormData() orqali multipart — photo yubormaymiz
+        
         await staffAPI.create({
           fullName: form.fullName,
           email: form.email,
@@ -451,7 +451,7 @@ export default function StaffPage() {
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleDelete}
         title="Xodimni o'chirish"
-        message={`"${deleteTarget?.fullName}" ni o'chirasizmi?`}
+        message={`"${deleteTarget?.fullName}" ni ochirasizmi`}
       />
     </div>
   );

@@ -25,8 +25,7 @@ api.interceptors.response.use(
   }
 );
 
-// Multipart FormData helper — photo field ni har doim qo'shadi (bo'sh bo'lsa ham)
-// Bu backend da req.file?.filename crash ini oldini oladi
+
 const toFormData = (obj) => {
   const fd = new FormData();
   Object.entries(obj).forEach(([key, val]) => {
@@ -39,12 +38,12 @@ const toFormData = (obj) => {
 
 const multipartConfig = { headers: { "Content-Type": "multipart/form-data" } };
 
-// AUTH
+
 export const authAPI = {
   login: (data) => api.post("/auth/login/admin", data),
 };
 
-// USERS (xodimlar)
+
 export const staffAPI = {
   getAll: () => api.get("/users"),
   getById: (id) => api.get(`/users/${id}`),
@@ -53,7 +52,7 @@ export const staffAPI = {
   delete: (id) => api.delete(`/users/${id}`),
 };
 
-// TEACHERS
+
 export const teacherAPI = {
   getAll: () => api.get("/teachers/all"),
   getById: (id) => api.get(`/teachers/${id}`),
@@ -62,7 +61,7 @@ export const teacherAPI = {
   delete: (id) => api.delete(`/teachers/${id}`),
 };
 
-// STUDENTS
+
 export const studentAPI = {
   getAll: () => api.get("/students/all"),
   getById: (id) => api.get(`/students/${id}`),
@@ -71,14 +70,14 @@ export const studentAPI = {
   delete: (id) => api.delete(`/students/${id}`),
 };
 
-// STUDENT-GROUP
+
 export const studentGroupAPI = {
   create: (data) => api.post("/student-group", data),
   update: (id, data) => api.put(`/student-group/${id}`, data),
   delete: (id) => api.delete(`/student-group/${id}`),
 };
 
-// GROUPS
+
 export const groupAPI = {
   getAll: () => api.get("/groups/all"),
   getById: (id) => api.get(`/groups/${id}`),
@@ -89,7 +88,7 @@ export const groupAPI = {
   getLessons: (groupId) => api.get(`/groups/lesson/${groupId}`),
 };
 
-// COURSES
+
 export const courseAPI = {
   getAll: () => api.get("/course/all"),
   getById: (id) => api.get(`/course/${id}`),
@@ -98,7 +97,7 @@ export const courseAPI = {
   delete: (id) => api.delete(`/course/${id}`),
 };
 
-// ROOMS
+
 export const roomAPI = {
   getAll: () => api.get("/rooms/all"),
   getById: (id) => api.get(`/rooms/${id}`),
@@ -107,7 +106,7 @@ export const roomAPI = {
   delete: (id) => api.delete(`/rooms/${id}`),
 };
 
-// LESSONS
+
 export const lessonAPI = {
   getByGroup: (groupId) => api.get(`/lessons/${groupId}`),
   create: (data) => api.post("/lessons", data),
@@ -115,7 +114,7 @@ export const lessonAPI = {
   delete: (id) => api.delete(`/lessons/${id}`),
 };
 
-// HOMEWORK
+
 export const homeworkAPI = {
   getByGroup: (groupId) => api.get(`/homework/group/${groupId}`),
   getById: (id) => api.get(`/homework/${id}`),
@@ -124,7 +123,7 @@ export const homeworkAPI = {
   delete: (id) => api.delete(`/homework/${id}`),
 };
 
-// LESSON VIDEO
+
 export const videoAPI = {
   getByGroup: (groupId) => api.get(`/lesson-video/${groupId}`),
   create: (data) =>
@@ -132,7 +131,7 @@ export const videoAPI = {
   delete: (id) => api.delete(`/lesson-video/${id}`),
 };
 
-// ATTENDANCE
+
 export const attendanceAPI = {
   getByLesson: (lessonId) => api.get(`/attendance/${lessonId}`),
   create: (data) => api.post("/attendance", data),

@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // App ochilganda localStorage ni tekshirish
+  
   useEffect(() => {
     const savedToken = localStorage.getItem("token");
     const savedUser = localStorage.getItem("user");
@@ -24,13 +24,12 @@ export function AuthProvider({ children }) {
     setLoading(false);
   }, []);
 
-  // Login: backend ga POST /auth/login/admin
-  // Body: { login: "email", password: "..." }
+  
   const login = async (loginEmail, password) => {
     const res = await authAPI.login({ login: loginEmail, password });
     const data = res.data;
 
-    // Backend { token, user } yoki { accessToken, ... } qaytarishi mumkin
+    
     const newToken = data.token || data.accessToken || data.access_token;
     const newUser = data.user ||
       data.admin ||
@@ -45,7 +44,7 @@ export function AuthProvider({ children }) {
     return newUser;
   };
 
-  // Logout
+  
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");

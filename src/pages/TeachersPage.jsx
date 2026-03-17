@@ -83,7 +83,7 @@ export default function TeachersPage() {
     setSaveError("");
     try {
       if (editTeacher) {
-        // PUT — JSON
+        
         const payload = {};
         if (form.fullName) payload.fullName = form.fullName;
         if (form.email) payload.email = form.email;
@@ -92,7 +92,7 @@ export default function TeachersPage() {
         if (form.experience) payload.experience = Number(form.experience);
         await teacherAPI.update(editTeacher.id, payload);
       } else {
-        // POST — api.js toFormData() orqali multipart yuboradi
+        
         await teacherAPI.create({
           fullName: form.fullName,
           email: form.email,

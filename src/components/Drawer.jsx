@@ -1,11 +1,4 @@
-// src/components/Drawer.jsx
-// ============================================================
-// A slide-in drawer from the right side.
-// Usage:
-//   <Drawer open={isOpen} onClose={() => setOpen(false)} title="Guruh qo'shish">
-//     ... form content ...
-//   </Drawer>
-// ============================================================
+
 
 import React from "react";
 
@@ -14,12 +7,12 @@ export default function Drawer({ open, onClose, title, children }) {
 
   return (
     <>
-      {/* Dark overlay behind drawer */}
+      
       <div className="drawer-overlay" onClick={onClose} />
 
-      {/* Drawer panel */}
+      
       <div className="drawer p-6 flex flex-col">
-        {/* Header */}
+        
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-lg font-bold text-gray-900">{title}</h2>
           <button
@@ -45,7 +38,7 @@ export default function Drawer({ open, onClose, title, children }) {
           Yangi yaratish uchun quyidagi ma'lumotlarni kiriting.
         </p>
 
-        {/* Scrollable content */}
+        
         <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
     </>

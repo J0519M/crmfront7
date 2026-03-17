@@ -11,7 +11,7 @@ import TeachersPage from "./pages/TeachersPage";
 import StudentsPage from "./pages/StudentsPage";
 import StaffPage from "./pages/StaffPage";
 
-// Login bo'lmagan foydalanuvchini /login ga yo'naltirish
+
 function ProtectedRoute({ children }) {
   const { isLoggedIn } = useAuth();
   if (!isLoggedIn) return <Navigate to="/login" replace />;
@@ -22,13 +22,13 @@ function AppRoutes() {
   const { isLoggedIn } = useAuth();
   return (
     <Routes>
-      {/* Login sahifasi: kirgan bo'lsa dashboard ga */}
+      
       <Route
         path="/login"
         element={isLoggedIn ? <Navigate to="/" replace /> : <LoginPage />}
       />
 
-      {/* Himoyalangan sahifalar */}
+      
       <Route
         path="/"
         element={
@@ -45,7 +45,7 @@ function AppRoutes() {
         <Route path="staff" element={<StaffPage />} />
       </Route>
 
-      {/* Noma'lum route → bosh sahifa */}
+      
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

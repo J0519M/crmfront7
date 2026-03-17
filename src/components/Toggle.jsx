@@ -1,5 +1,4 @@
-// src/components/Toggle.jsx
-// A simple on/off toggle switch (like in the groups table)
+
 
 import React from "react";
 

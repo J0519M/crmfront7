@@ -3,7 +3,7 @@ import { courseAPI, roomAPI } from "../services/api";
 import Drawer from "../components/Drawer";
 import ConfirmModal from "../components/ConfirmModal";
 
-// Swagger: BEGINNER | INTERMEDIATE | ADVANCED
+
 const LEVELS = [
   { value: "BEGINNER", label: "Beginner" },
   { value: "INTERMEDIATE", label: "Intermediate" },
@@ -153,14 +153,14 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Course drawer
+  
   const [courseDrawer, setCourseDrawer] = useState(false);
   const [editCourse, setEditCourse] = useState(null);
   const [courseForm, setCourseForm] = useState(EMPTY_COURSE);
   const [courseSaving, setCourseSaving] = useState(false);
   const [courseErr, setCourseErr] = useState("");
 
-  // Room drawer
+  
   const [roomDrawer, setRoomDrawer] = useState(false);
   const [editRoom, setEditRoom] = useState(null);
   const [roomForm, setRoomForm] = useState(EMPTY_ROOM);
@@ -193,7 +193,7 @@ export default function Dashboard() {
     }
   };
 
-  // ── COURSE ───────────────────────────────────────────────────
+  
   const openAddCourse = () => {
     setEditCourse(null);
     setCourseForm(EMPTY_COURSE);
@@ -262,7 +262,7 @@ export default function Dashboard() {
     }
   };
 
-  // ── ROOM ─────────────────────────────────────────────────────
+  
   const openAddRoom = () => {
     setEditRoom(null);
     setRoomForm(EMPTY_ROOM);
@@ -308,7 +308,7 @@ export default function Dashboard() {
     }
   };
 
-  // ── DELETE ────────────────────────────────────────────────────
+  
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
@@ -346,7 +346,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* Tabs */}
+     
       <div className="flex gap-2 mb-6">
         {[
           { key: "kurslar", label: `Kurslar (${courses.length})` },
@@ -367,7 +367,7 @@ export default function Dashboard() {
         ))}
       </div>
 
-      {/* ══════ KURSLAR ══════ */}
+      
       {activeTab === "kurslar" && (
         <div>
           <div className="flex justify-end mb-4">
@@ -414,7 +414,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* ══════ XONALAR ══════ */}
+     
       {activeTab === "xonalar" && (
         <div>
           <div className="flex justify-end mb-4">
@@ -461,7 +461,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* ══════ COURSE DRAWER ══════ */}
+      
       <Drawer
         open={courseDrawer}
         onClose={() => setCourseDrawer(false)}
@@ -591,7 +591,7 @@ export default function Dashboard() {
         </div>
       </Drawer>
 
-      {/* ══════ ROOM DRAWER ══════ */}
+      
       <Drawer
         open={roomDrawer}
         onClose={() => setRoomDrawer(false)}
@@ -652,7 +652,7 @@ export default function Dashboard() {
         </div>
       </Drawer>
 
-      {/* Delete confirm */}
+      
       <ConfirmModal
         open={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}

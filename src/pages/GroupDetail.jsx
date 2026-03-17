@@ -41,29 +41,29 @@ export default function GroupDetail() {
   const [error, setError] = useState("");
   const [tab, setTab] = useState("darslar");
 
-  // Data
+  
   const [lessons, setLessons] = useState([]);
   const [homeworks, setHomeworks] = useState([]);
   const [videos, setVideos] = useState([]);
   const [students, setStudents] = useState([]);
 
-  // Attendance
+  
   const [selLesson, setSelLesson] = useState(null);
   const [attendance, setAttendance] = useState([]);
   const [attLoading, setAttLoading] = useState(false);
   const [attSaving, setAttSaving] = useState({});
 
-  // Homework detail
+  
   const [selHw, setSelHw] = useState(null);
   const [hwResponses, setHwResponses] = useState([]);
   const [hwResults, setHwResults] = useState([]);
   const [hwLoading, setHwLoading] = useState(false);
 
-  // Rating
+  
   const [ratings, setRatings] = useState([]);
   const [ratingLoading, setRatingLoading] = useState(false);
 
-  // Drawers
+  
   const [lessonDrawer, setLessonDrawer] = useState(false);
   const [lessonTitle, setLessonTitle] = useState("");
   const [lessonSaving, setLessonSaving] = useState(false);
@@ -94,7 +94,7 @@ export default function GroupDetail() {
   const [videoLessonId, setVideoLessonId] = useState("");
   const [videoErr, setVideoErr] = useState("");
 
-  // Deletes
+ 
   const [delLesson, setDelLesson] = useState(null);
   const [delHw, setDelHw] = useState(null);
   const [delVideo, setDelVideo] = useState(null);
@@ -103,14 +103,12 @@ export default function GroupDetail() {
   const toList = (r) =>
     Array.isArray(r.data) ? r.data : r.data?.data || r.data?.items || [];
 
-  // StudentGroup yoki Student obyektidan ID va nomni olish
-  // Backend: { id, studentId, student: { id, fullName, email, birth_date } }
-  // Yoki to'g'ridan: { id, fullName, email, birth_date }
+  
   const getStudentId = (s) => s?.student?.id || s?.studentId || s?.id;
   const getStudentName = (s) => s?.student?.fullName || s?.fullName || "—";
   const getStudentEmail = (s) => s?.student?.email || s?.email || "—";
   const getStudentBDate = (s) => s?.student?.birth_date || s?.birth_date || "—";
-  // StudentGroup ID (guruhdan o'chirish uchun)
+  
   const getStudentGroupId = (s) => s?.id;
 
   useEffect(() => {
@@ -135,8 +133,7 @@ export default function GroupDetail() {
       setHomeworks(toList(hRes));
       setVideos(toList(vRes));
 
-      // /groups/students/:groupId → StudentGroup[] yoki Student[]
-      // Har xil backend response strukturalarini qo'llab-quvvatlash
+      
       const raw = sRes.data;
       let list = Array.isArray(raw)
         ? raw
@@ -146,7 +143,7 @@ export default function GroupDetail() {
         ? raw.items
         : [];
 
-      // Agar bo'sh bo'lsa, group.students dan olishga urinish
+      
       if (list.length === 0 && groupData?.students?.length > 0) {
         list = groupData.students.map((s) => ({ id: s.id, student: s }));
       }
@@ -159,7 +156,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── DAVOMAT ──────────────────────────────────────────────────
+  
   const loadAttendance = async (lesson) => {
     setSelLesson(lesson);
     setAttLoading(true);
@@ -182,7 +179,7 @@ export default function GroupDetail() {
         studentId: Number(studentId),
         isPresent: !currentPresent,
       });
-      // Optimistic update
+      
       setAttendance((prev) => {
         const exists = prev.find(
           (a) => a.studentId === studentId || a.student?.id === studentId
@@ -202,7 +199,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── HOMEWORK DATA ─────────────────────────────────────────────
+  
   const loadHwData = async (hw) => {
     setSelHw(hw);
     setHwLoading(true);
@@ -221,7 +218,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── RATING ────────────────────────────────────────────────────
+  
   const loadRatings = async () => {
     if (!group?.teacher?.id) return;
     setRatingLoading(true);
@@ -245,7 +242,7 @@ export default function GroupDetail() {
     if (tab === "rating" && group) loadRatings();
   }, [tab, group]);
 
-  // ── ADD LESSON ────────────────────────────────────────────────
+  
   const handleAddLesson = async () => {
     if (!lessonTitle.trim()) {
       setLessonErr("Mavzu majburiy");
@@ -270,7 +267,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── ADD HOMEWORK ──────────────────────────────────────────────
+  
   const handleAddHw = async () => {
     if (!hwTitle.trim()) {
       setHwErr("Sarlavha majburiy");
@@ -301,7 +298,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── ADD HOMEWORK RESULT ───────────────────────────────────────
+  
   const handleAddResult = async () => {
     if (!resultForm.responseId) {
       setResultErr("Javobni tanlang");
@@ -330,7 +327,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── ADD RATING ────────────────────────────────────────────────
+  
   const handleAddRating = async () => {
     if (!ratingScore) {
       setRatingErr("Ball tanlang");
@@ -361,7 +358,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── UPLOAD VIDEO ──────────────────────────────────────────────
+ 
   const handleVideoUpload = async (file) => {
     if (!file) return;
     if (!videoLessonId) {
@@ -392,7 +389,7 @@ export default function GroupDetail() {
     }
   };
 
-  // ── DELETES ───────────────────────────────────────────────────
+  
   const handleDelLesson = async () => {
     if (!delLesson) return;
     try {
@@ -479,7 +476,7 @@ export default function GroupDetail() {
 
   return (
     <div>
-      {/* Header */}
+      
       <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <button
@@ -548,7 +545,7 @@ export default function GroupDetail() {
         ))}
       </div>
 
-      {/* ══════════════ DARSLAR ══════════════ */}
+      
       {tab === "darslar" && (
         <div>
           <div className="flex justify-end mb-4">
@@ -632,7 +629,7 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════════════ DAVOMAT ══════════════ */}
+      
       {tab === "davomat" && (
         <div className="grid md:grid-cols-3 gap-6">
           <div className="bg-white rounded-2xl border border-gray-100 p-4">
@@ -750,7 +747,7 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════════════ HOMEWORK ══════════════ */}
+      
       {tab === "homework" && (
         <div>
           <div className="flex justify-end mb-4">
@@ -861,10 +858,10 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════════════ HW RESPONSE ══════════════ */}
+      
       {tab === "hwResponse" && (
         <div>
-          {/* Vazifa tanlash */}
+          
           {homeworks.length > 0 && (
             <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
               {homeworks.map((hw) => (
@@ -989,7 +986,7 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════════════ HW RESULT ══════════════ */}
+      
       {tab === "hwResult" && (
         <div>
           {homeworks.length > 0 && (
@@ -1040,7 +1037,7 @@ export default function GroupDetail() {
                 </button>
               </div>
 
-              {/* Baholanmagan talabalar */}
+              
               {hwResponses.filter(
                 (r) =>
                   !hwResults.find(
@@ -1116,7 +1113,7 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════════════ RATING ══════════════ */}
+      
       {tab === "rating" && (
         <div>
           <div className="flex justify-end mb-4">
@@ -1209,10 +1206,10 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════════════ VIDEO ══════════════ */}
+      
       {tab === "video" && (
         <div>
-          {/* Upload panel */}
+          
           <div className="bg-white rounded-2xl border border-gray-100 p-5 mb-4">
             <h3 className="font-bold text-gray-900 mb-3">Video yuklash</h3>
             <div className="flex gap-3 flex-wrap items-end">
@@ -1352,7 +1349,7 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════════════ TALABALAR ══════════════ */}
+      
       {tab === "talabalar" && (
         <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
           <table className="w-full crm-table">
@@ -1421,9 +1418,7 @@ export default function GroupDetail() {
         </div>
       )}
 
-      {/* ══════ DRAWERS ══════ */}
-
-      {/* Dars qo'shish */}
+      
       <Drawer
         open={lessonDrawer}
         onClose={() => setLessonDrawer(false)}
@@ -1468,7 +1463,7 @@ export default function GroupDetail() {
         </div>
       </Drawer>
 
-      {/* Vazifa qo'shish */}
+      
       <Drawer
         open={hwDrawer}
         onClose={() => setHwDrawer(false)}
@@ -1529,7 +1524,7 @@ export default function GroupDetail() {
         </div>
       </Drawer>
 
-      {/* Ball berish */}
+      
       <Drawer
         open={resultDrawer}
         onClose={() => setResultDrawer(false)}
@@ -1632,7 +1627,7 @@ export default function GroupDetail() {
         </div>
       </Drawer>
 
-      {/* Reyting qo'shish */}
+      
       <Drawer
         open={ratingDrawer}
         onClose={() => setRatingDrawer(false)}
@@ -1710,7 +1705,7 @@ export default function GroupDetail() {
         </div>
       </Drawer>
 
-      {/* Confirms */}
+      
       <ConfirmModal
         open={!!delLesson}
         onClose={() => setDelLesson(null)}

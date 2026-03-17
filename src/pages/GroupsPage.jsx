@@ -227,7 +227,7 @@ export default function GroupsPage() {
         </div>
       )}
 
-      {/* Stats */}
+      
       <div className="grid grid-cols-3 gap-4 mb-6">
         {[
           { label: "Jami guruhlar", value: groups.length, emoji: "👥" },
@@ -377,7 +377,7 @@ export default function GroupsPage() {
         </div>
       </div>
 
-      {/* Drawer */}
+      
       <Drawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}

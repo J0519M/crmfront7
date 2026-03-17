@@ -40,7 +40,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* ── Chap: rasm ── */}
+      
       <div className="hidden lg:flex w-1/2 relative overflow-hidden bg-gray-800">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900/60 to-gray-800/40 z-10" />
         <div
@@ -62,10 +62,10 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* ── O'ng: login forma ── */}
+      
       <div className="flex-1 flex flex-col items-center justify-center px-8 bg-white">
         <div className="w-full max-w-sm">
-          {/* Logo */}
+          
           <div className="flex items-center gap-2 mb-10">
             <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
               <svg
@@ -89,7 +89,7 @@ export default function LoginPage() {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Login (email) */}
+            
             <div>
               <label className="crm-label">
                 Login (Email) <span className="text-red-500">*</span>
@@ -105,7 +105,7 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* Parol */}
+            
             <div>
               <label className="crm-label">
                 Parol <span className="text-red-500">*</span>
@@ -164,14 +164,14 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Xato xabari */}
+            
             {error && (
               <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
 
-            {/* Kirish tugmasi */}
+            
             <button
               type="submit"
               disabled={loading}

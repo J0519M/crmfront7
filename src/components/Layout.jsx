@@ -1,14 +1,10 @@
-// src/components/Layout.jsx
-// ============================================================
-// Main layout: sidebar (left) + topbar (top) + page content
-// Outlet renders the current page in the content area
-// ============================================================
+
 
 import React, { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-// ── Icons (inline SVG, no extra library needed) ─────────────
+
 const icons = {
   home: (
     <svg
@@ -204,7 +200,7 @@ const icons = {
   ),
 };
 
-// ── Sidebar nav items ────────────────────────────────────────
+
 const navItems = [
   { to: "/", label: "Asosiy", icon: icons.home, exact: true },
   { to: "/teachers", label: "O'qituvchilar", icon: icons.teacher },
@@ -225,14 +221,14 @@ export default function Layout() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
-      {/* ════════ SIDEBAR ════════ */}
+      
       <aside
         className={`
           flex flex-col bg-white border-r border-gray-100 transition-all duration-300 flex-shrink-0
           ${sidebarOpen ? "w-56" : "w-16"}
         `}
       >
-        {/* Logo */}
+        
         <div className="flex items-center gap-2 px-4 py-5 border-b border-gray-100">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
             <svg
@@ -248,7 +244,7 @@ export default function Layout() {
           )}
         </div>
 
-        {/* Nav */}
+        
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           {navItems.map((item) => (
             <NavLink
@@ -265,7 +261,7 @@ export default function Layout() {
           ))}
         </nav>
 
-        {/* Bottom: subscription warning */}
+        
         {sidebarOpen && (
           <div className="px-3 pb-4">
             <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 mb-3">
@@ -290,11 +286,11 @@ export default function Layout() {
         )}
       </aside>
 
-      {/* ════════ MAIN CONTENT ════════ */}
+      
       <div className="flex-1 flex flex-col overflow-hidden">
-        {/* ── Topbar ── */}
+        
         <header className="bg-white border-b border-gray-100 px-6 py-3 flex items-center justify-between flex-shrink-0">
-          {/* Left: toggle + search */}
+          
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -315,7 +311,7 @@ export default function Layout() {
               </svg>
             </button>
 
-            {/* Quick add */}
+            
             <button className="flex items-center gap-1 px-3 py-2 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-all">
               {icons.plus}
               <svg
@@ -333,7 +329,7 @@ export default function Layout() {
               </svg>
             </button>
 
-            {/* Search */}
+            
             <div className="relative hidden md:block">
               <svg
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
@@ -355,35 +351,35 @@ export default function Layout() {
             </div>
           </div>
 
-          {/* Right: branch selector + lang + bell + user */}
+          
           <div className="flex items-center gap-2">
-            {/* Branch selector */}
+            
             <button className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50">
               <span>AICoder markazi</span>
               {icons.chevronDown}
             </button>
-            {/* Language */}
+            
             <button className="flex items-center gap-1 px-3 py-2 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50">
               <span>O'zbekcha</span>
               {icons.chevronDown}
             </button>
-            {/* Bell */}
+            
             <button className="relative p-2 rounded-xl hover:bg-gray-100">
               {icons.bell}
               <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
             </button>
-            {/* Dark mode */}
+           
             <button className="p-2 rounded-xl hover:bg-gray-100 text-gray-500">
               {icons.moon}
             </button>
-            {/* User avatar */}
+            
             <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold cursor-pointer">
               {user?.name?.charAt(0)?.toUpperCase() || "A"}
             </div>
           </div>
         </header>
 
-        {/* ── Page content ── */}
+        
         <main className="flex-1 overflow-y-auto p-6">
           <Outlet />
         </main>
